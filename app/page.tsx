@@ -4,7 +4,6 @@ import { useSession, signIn, signOut } from 'next-auth/react'
 
 export default function Home() {
   const { data: session, status } = useSession()
-
   if (status === 'loading') {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -27,12 +26,20 @@ export default function Home() {
           )}
           <p className="text-gray-600">{session.user?.email}</p>
         </div>
-        <button
-          onClick={() => signOut()}
-          className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-        >
-          Sign out
-        </button>
+        <div className="flex gap-4">
+          <button
+            onClick={() => window.location.href = '/dashboard'}
+            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+          >
+            Go to Dashboard
+          </button>
+          <button
+            onClick={() => signOut()}
+            className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
+          >
+            Sign out
+          </button>
+        </div>
       </div>
     )
   }
